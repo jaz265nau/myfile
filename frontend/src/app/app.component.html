@@ -1,0 +1,17 @@
+<mat-toolbar color="primary">
+  <span>OKC TECHNICAL ASSESSMENT</span>
+</mat-toolbar>
+
+<mat-tab-group>
+  <mat-tab label="Frontend">
+    <a [routerLink]="['', 'player-summary']">Frontend</a>
+  </mat-tab>
+  <mat-tab label="Backend">
+    <!-- Link directly to Django API -->
+    <a href="http://127.0.0.1:8000/api/v1/playerSummary/1" target="_blank"
+      >Backend</a
+    >
+  </mat-tab>
+</mat-tab-group>
+
+<router-outlet></router-outlet>

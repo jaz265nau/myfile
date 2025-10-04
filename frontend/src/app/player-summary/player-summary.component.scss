@@ -1,0 +1,51 @@
+.summary-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  h2 { margin: 0 8px 0 0; }
+
+  .meta {
+    margin-left: auto;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .status {
+    font-size: 12px;
+    &.error { color: #c0392b; }
+  }
+}
+
+.court-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+/* Control this width; height auto keeps aspect ratio */
+.court-img {
+  width: 900px; /* change if you want it bigger/smaller */
+  height: auto;
+  display: block;
+}
+
+/* Shot dots */
+.shot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0,0,0,0.25);
+}
+
+.shot.make { background: #2ecc71; }
+.shot.miss { background: #e74c3c; }
+
+.empty {
+  margin-top: 8px;
+  color: #666;
+}

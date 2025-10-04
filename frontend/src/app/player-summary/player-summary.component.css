@@ -1,0 +1,85 @@
+.container {
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.meta {
+  margin-left: auto;
+  opacity: 0.7;
+  font-size: 14px;
+}
+
+.court {
+  position: relative;
+  width: 900px;
+  height: 600px;
+  border: 2px solid #ccc;
+  background: #fff;
+  overflow: hidden;
+}
+
+.court-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shots {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.shot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.shot.make {
+  background: #2ecc71;
+}
+.shot.miss {
+  background: #e74c3c;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 12px;
+  font-size: 14px;
+}
+.legend .swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.legend .make {
+  background: #2ecc71;
+}
+.legend .miss {
+  background: #e74c3c;
+}
+
+.status {
+  margin-left: 8px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.status.error {
+  color: #b00020;
+}

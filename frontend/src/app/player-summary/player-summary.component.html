@@ -1,0 +1,39 @@
+<div class="summary-header">
+  <h2>Player Summary</h2>
+
+  <label>Player ID
+    <select [(ngModel)]="playerId">
+      <option *ngFor="let id of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]" [value]="id">
+        {{ id }}
+      </option>
+    </select>
+  </label>
+  <button (click)="load(playerId)">Load</button>
+
+  <span class="status" *ngIf="loading">Loading…</span>
+  <span class="status error" *ngIf="error">{{ error }}</span>
+
+  <div class="meta" *ngIf="data">
+    <strong>{{ data.name }}</strong>
+    <span>Games: {{ data.games?.length || 0 }}</span>
+  </div>
+</div>
+
+<!-- Court image with overlayed shots -->
+<div class="court-wrap" *ngIf="true">
+  <img #courtImg class="court-img" src="assets/court_diagram.jpg" alt="Court Diagram" />
+
+  <div
+    *ngFor="let s of allShots()"
+    class="shot"
+    [ngClass]="{ make: s.isMake, miss: !s.isMake }"
+    [style.left.px]="mapShotX(s)"
+    [style.top.px]="mapShotY(s)"
+    [title]="s.isMake ? 'Make' : 'Miss'">
+  </div>
+</div>
+
+<!-- Friendly empty state -->
+<p class="empty" *ngIf="!loading && data && !allShots().length">
+  No games found for this player.
+</p>
